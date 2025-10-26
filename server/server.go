@@ -1,7 +1,11 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"github.com/GoBalancer/server/constant"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	a := constant.ServerConfig
+	fmt.Println(a)
 }
