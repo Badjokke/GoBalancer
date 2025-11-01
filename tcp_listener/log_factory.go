@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"log/slog"
 	"os"
 )
@@ -8,7 +9,11 @@ import (
 func CreateSlogStdoutTextHandler() *slog.TextHandler {
 	return slog.NewTextHandler(os.Stdout, nil)
 }
-func CreateSlogFileBasedJSONHandler(filePath string) *slog.JSONHandler {
-	fileHandler, err := os.OpenFile(filePath, os.O_APPEND, os.ModeAppend)
-	return slog.NewJSONHandler(fileHandler.Write, nil)
+
+func CreateSlogFileBasedJSONHandler(filePath string) (*slog.JSONHandler, *os.File) {
+	fileHandler, err := os.OpenFile(filePath, os.O_CREATE|os.O_RDWR, os.ModePerm)
+	if err != nil {
+		panic("Unable to open logger file. Exiting.")
+	}
+	return slog.NewJSONHandler(io.Writer(fileHandler), nil), fileHandler
 }
