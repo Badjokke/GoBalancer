@@ -1,6 +1,6 @@
 package server_configuration
 
-import "strconv"
+import "fmt"
 
 type ServerConfiguration struct {
 	Network string
@@ -9,7 +9,7 @@ type ServerConfiguration struct {
 }
 
 func (serverConfig *ServerConfiguration) GetHostAndPort() string {
-	return serverConfig.Network + ":" + string(strconv.FormatUint(uint64(serverConfig.Port), 10))
+	return fmt.Sprintf("%s:%d", serverConfig.Host, serverConfig.Port)
 }
 
 var ServerConfig = ServerConfiguration{"tcp", "127.0.0.1", 33322}
